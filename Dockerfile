@@ -15,7 +15,7 @@
 #       -v /opt/stacks/prowlarr/config:/config krz-w/prowlarr:dev
 
 # ----- frontend stage -----
-FROM node:20.19.5-bookworm-slim AS frontend
+FROM node:24-bookworm-slim AS frontend
 WORKDIR /src
 
 COPY package.json yarn.lock .yarnrc tsconfig.json ./
@@ -25,13 +25,13 @@ COPY frontend ./frontend
 RUN yarn build --env production
 
 # ----- backend stage -----
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS backend
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS backend
 WORKDIR /src
 
 # Override the strict SDK pin in global.json so the build uses whatever
-# 8.x SDK ships in the base image. The pin in source targets the dev
+# 10.x SDK ships in the base image. The pin in source targets the dev
 # machine's exact SDK and is not load-bearing for a container build.
-RUN printf '{"sdk":{"version":"8.0.0","rollForward":"latestMajor"}}\n' > global.json
+RUN printf '{"sdk":{"version":"10.0.100","rollForward":"latestMajor"}}\n' > global.json
 COPY src ./src
 COPY Logo ./Logo
 
@@ -46,7 +46,7 @@ RUN dotnet msbuild -restore src/Prowlarr.sln \
         -t:PublishAllRids
 
 # ----- runtime stage -----
-FROM mcr.microsoft.com/dotnet/runtime-deps:8.0-bookworm-slim AS runtime
+FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble AS runtime
 
 ENV PUID=1000 \
     PGID=1000 \
@@ -68,8 +68,8 @@ RUN apt-get update \
         libsqlite3-0 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=backend /src/_output/net8.0/linux-x64/publish/ /app/
-COPY --from=backend /src/_output/Prowlarr.Update/net8.0/linux-x64/publish/ /app/Prowlarr.Update/
+COPY --from=backend /src/_output/net10.0/linux-x64/publish/ /app/
+COPY --from=backend /src/_output/Prowlarr.Update/net10.0/linux-x64/publish/ /app/Prowlarr.Update/
 COPY --from=frontend /src/_output/UI/ /app/UI/
 
 RUN rm -f /app/ServiceInstall.* /app/ServiceUninstall.* /app/Prowlarr.Windows.*

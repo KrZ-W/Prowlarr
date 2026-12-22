@@ -10,10 +10,25 @@ and this fork's versioning is described in [FORK.md](FORK.md#versioning):
 
 ## [Unreleased]
 
+_Nothing yet._
+
+## [v3.2.1.5871+krzw.1] — based on Prowlarr 3.2.1.5871
+
+Maintenance release — rebased the fork onto upstream Prowlarr **3.2.1.5871** (from
+`2.7.0.5723`, across upstream's 3.0, 3.1 and 3.2 lines). The rebase was clean (no
+conflicts); all fork features carry forward unchanged.
+
 ### Changed
 
+- Rebased onto upstream Prowlarr **3.2.1.5871** (from 2.7.0.5723). No fork feature behavior
+  changed. Upstream now requires PostgreSQL 15+ when PostgreSQL is used.
+- Image: upstream moved to .NET 10, so the build stage uses `dotnet/sdk:10.0` and the runtime
+  stage `dotnet/runtime-deps:10.0-noble` (Ubuntu 24.04; Microsoft publishes no Debian images
+  for .NET 10). The frontend stage moves to `node:24` to match upstream's CI.
 - CI: `docker-image.yml` builds only `personal/**`; topic-branch pushes no longer publish
   `:<branch>` / `sha-` images (use *Run workflow* on a branch when one is needed).
+
+Container image: `ghcr.io/krz-w/prowlarr:3.2.1.5871-krzw.1`.
 
 ## [v2.7.0.5723+krzw.1] — based on Prowlarr 2.7.0.5723
 
@@ -73,7 +88,8 @@ First documented fork release. Bundles every feature currently merged into
   existing GID/UID; avoids container start failure when `PGID=100` collides with Debian's
   `users` group.
 
-[Unreleased]: https://github.com/KrZ-W/Prowlarr/compare/v2.7.0.5723+krzw.1...HEAD
+[Unreleased]: https://github.com/KrZ-W/Prowlarr/compare/v3.2.1.5871+krzw.1...HEAD
+[v3.2.1.5871+krzw.1]: https://github.com/KrZ-W/Prowlarr/releases/tag/v3.2.1.5871%2Bkrzw.1
 [v2.7.0.5723+krzw.1]: https://github.com/KrZ-W/Prowlarr/releases/tag/v2.7.0.5723%2Bkrzw.1
 [v2.5.0.5422+krzw.1]: https://github.com/KrZ-W/Prowlarr/releases/tag/v2.5.0.5422%2Bkrzw.1
 [v2.3.7.5365+krzw.1]: https://github.com/KrZ-W/Prowlarr/releases/tag/v2.3.7.5365%2Bkrzw.1

@@ -9,8 +9,8 @@ How to cut a versioned release of the KrZ-W/Prowlarr fork. See
 ## Version format recap
 
 ```
-git tag / GitHub release :  v<upstream-version>+krzw.<N>     e.g. v2.7.0.5723+krzw.1
-docker image tag         :  <upstream-version>-krzw.<N>      e.g. 2.7.0.5723-krzw.1
+git tag / GitHub release :  v<upstream-version>+krzw.<N>     e.g. v3.2.1.5871+krzw.1
+docker image tag         :  <upstream-version>-krzw.<N>      e.g. 3.2.1.5871-krzw.1
 ```
 
 - `<upstream-version>` = the Prowlarr version `personal/all-features-master` is rebased
@@ -37,27 +37,27 @@ docker image tag         :  <upstream-version>-krzw.<N>      e.g. 2.7.0.5723-krz
 3. **Commit** the changelog (and any doc updates):
 
    ```bash
-   git commit -am "docs: release v2.7.0.5723+krzw.1"
+   git commit -am "docs: release v3.2.1.5871+krzw.1"
    git push origin personal/all-features-master
    ```
 
 4. **Tag and push the tag.** The `+` is fine in a git tag:
 
    ```bash
-   git tag -a 'v2.7.0.5723+krzw.1' -m 'Fork release based on Prowlarr 2.7.0.5723'
-   git push origin 'v2.7.0.5723+krzw.1'
+   git tag -a 'v3.2.1.5871+krzw.1' -m 'Fork release based on Prowlarr 3.2.1.5871'
+   git push origin 'v3.2.1.5871+krzw.1'
    ```
 
    This triggers `docker-release.yml`, which builds and pushes the immutable image tag
-   `ghcr.io/krz-w/prowlarr:2.7.0.5723-krzw.1` (it maps `+` → `-` automatically).
+   `ghcr.io/krz-w/prowlarr:3.2.1.5871-krzw.1` (it maps `+` → `-` automatically).
 
 5. **Create the GitHub release** from the tag, using the changelog section as the body:
 
    ```bash
-   gh release create 'v2.7.0.5723+krzw.1' \
+   gh release create 'v3.2.1.5871+krzw.1' \
      --repo KrZ-W/Prowlarr \
-     --title 'v2.7.0.5723+krzw.1' \
-     --notes-file <(sed -n '/## \[v2.7.0.5723+krzw.1\]/,/## \[/p' CHANGELOG.md | sed '$d')
+     --title 'v3.2.1.5871+krzw.1' \
+     --notes-file <(sed -n '/## \[v3.2.1.5871+krzw.1\]/,/## \[/p' CHANGELOG.md | sed '$d')
    ```
 
 ## After rebasing onto a newer upstream
