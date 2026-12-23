@@ -68,6 +68,9 @@ docker image tag         :  <upstream-version>-krzw.<N>      e.g. 3.2.1.5871-krz
    (`git rebase --onto v<new> v<old>` from `personal/all-features-master`), build, run the
    Core tests and the frontend lint/build, and replace the aggregate. Archived topic
    branches are not rebased.
+   Bump the `APP_VERSION` and `PACKAGE_VERSION` defaults in the `Dockerfile` to the new upstream
+   version: they stamp branch and local builds (release builds take both from the tag). Leaving
+   the source placeholder `10.0.0.*` would make the image a development build again.
 2. Re-confirm the new `<upstream-version>` with the `git describe` command above.
 3. Add an `[Unreleased]` → new-version section noting the rebase, then release as
    `v<new-upstream-version>+krzw.1`.

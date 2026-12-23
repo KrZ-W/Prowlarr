@@ -12,6 +12,33 @@ and this fork's versioning is described in [FORK.md](FORK.md#versioning):
 
 _Nothing yet._
 
+## [v3.2.1.5871+krzw.2] — based on Prowlarr 3.2.1.5871
+
+### Changed
+
+- **The image now reports the real version and runs as a production build.** Fork images used
+  to report `10.0.0.x`, the placeholder in upstream's source, and a major version of 10 or more
+  makes Prowlarr treat itself as an unofficial development build. The build now stamps the
+  upstream version the fork is based on (`3.2.1.5871`), as upstream's own CI does. What changes:
+  - **container logs are cleansed of secrets** (API keys, passkeys, passwords) like the log
+    files already were; a development build wrote them to the console unredacted;
+  - **HTTP redirects are followed by default**, so requests no longer fail with *Server
+    requested a redirect ... while in developer mode*;
+  - error reporting and analytics are no longer forced on (see the next point).
+- **Analytics and error reporting to the upstream project are off in the image**
+  (`PROWLARR__LOG__ANALYTICSENABLED=false`): a fork build should not report its errors to
+  upstream. The variable overrides `config.xml`; set it to `true` in the container
+  environment to hand control back to *Settings → General → Analytics*.
+- **Updates are declared as managed by the image.** A `package_info` file makes
+  *System → Status* show the fork version (`3.2.1.5871-krzw.2`, package author `KrZ-W`) and
+  *System → Updates* point at the image instead of offering the built-in updater, which
+  could otherwise have installed an upstream build over the fork.
+- **Image layout:** the binaries live in `/app/bin` instead of `/app` (the only layout in
+  which `package_info` is read). Volumes, ports and environment are unchanged; only something
+  that calls `/app/Prowlarr` directly needs the new path.
+
+Container image: `ghcr.io/krz-w/prowlarr:3.2.1.5871-krzw.2`.
+
 ## [v3.2.1.5871+krzw.1] — based on Prowlarr 3.2.1.5871
 
 Maintenance release — rebased the fork onto upstream Prowlarr **3.2.1.5871** (from
@@ -88,7 +115,8 @@ First documented fork release. Bundles every feature currently merged into
   existing GID/UID; avoids container start failure when `PGID=100` collides with Debian's
   `users` group.
 
-[Unreleased]: https://github.com/KrZ-W/Prowlarr/compare/v3.2.1.5871+krzw.1...HEAD
+[Unreleased]: https://github.com/KrZ-W/Prowlarr/compare/v3.2.1.5871+krzw.2...HEAD
+[v3.2.1.5871+krzw.2]: https://github.com/KrZ-W/Prowlarr/releases/tag/v3.2.1.5871%2Bkrzw.2
 [v3.2.1.5871+krzw.1]: https://github.com/KrZ-W/Prowlarr/releases/tag/v3.2.1.5871%2Bkrzw.1
 [v2.7.0.5723+krzw.1]: https://github.com/KrZ-W/Prowlarr/releases/tag/v2.7.0.5723%2Bkrzw.1
 [v2.5.0.5422+krzw.1]: https://github.com/KrZ-W/Prowlarr/releases/tag/v2.5.0.5422%2Bkrzw.1

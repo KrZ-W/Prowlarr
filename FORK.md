@@ -13,7 +13,7 @@ forks.
 - **Upstream base:** Prowlarr `3.2.1.5871`
 - **Primary branch:** `personal/all-features-master`
 - **Container image:** `ghcr.io/krz-w/prowlarr`
-- **Current fork version:** `v3.2.1.5871+krzw.1`
+- **Current fork version:** `v3.2.1.5871+krzw.2`
 
 > The stock upstream `README.md` is preserved below this fork section. Everything
 > KrZ-W-specific lives in [`docs/`](docs/) and [`CHANGELOG.md`](CHANGELOG.md).
@@ -41,21 +41,23 @@ The `+` is valid in git tags / GitHub releases / SemVer but **not** in container
 tags, so the Docker tag replaces `+` with `-`:
 
 ```
-git tag      v2.3.7.5365+krzw.1
-docker image ghcr.io/krz-w/prowlarr:3.2.1.5871-krzw.1
+git tag      v3.2.1.5871+krzw.2
+docker image ghcr.io/krz-w/prowlarr:3.2.1.5871-krzw.2
 ```
 
 See [docs/releasing.md](docs/releasing.md) for how to cut a release.
 
-> **In-app version:** the version Prowlarr shows in *System → Status* comes from
-> upstream's build machinery and is **not** changed by this fork. Use the git/image tag
-> above as the source of truth for "which fork build am I running".
+> **In-app version:** *System → Status* shows the upstream version the fork is based on
+> (`3.2.1.5871`), stamped at image build time (`APP_VERSION` in the `Dockerfile`, set from the git
+> tag by the release workflow), and the fork build as the *package version*
+> (`3.2.1.5871-krzw.2`). Images older than `3.2.1.5871-krzw.2` reported `10.0.0.x` and ran as development
+> builds; see the changelog entry of that release.
 
 ## Pulling the image
 
 ```bash
 # Pinned to a release (recommended for stability)
-docker pull ghcr.io/krz-w/prowlarr:3.2.1.5871-krzw.1
+docker pull ghcr.io/krz-w/prowlarr:3.2.1.5871-krzw.2
 
 # Bleeding edge — tip of personal/all-features-master
 docker pull ghcr.io/krz-w/prowlarr:latest

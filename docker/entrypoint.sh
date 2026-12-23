@@ -27,4 +27,4 @@ fi
 mkdir -p /config
 chown -R "${PUID}:${PGID}" /config
 
-exec gosu "${PUID}:${PGID}" /app/Prowlarr -nobrowser -data=/config "$@"
+exec gosu "${PUID}:${PGID}" /app/bin/Prowlarr -nobrowser -data=/config "$@"
